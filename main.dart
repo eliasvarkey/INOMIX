@@ -1,4 +1,3 @@
-// lib/main.dart
 import 'dart:convert';
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
@@ -10,24 +9,18 @@ import 'package:mime/mime.dart';
 
 enum ChatRole { user, model }
 
-/* ─────────────────────────────────────────────────────────────
- * CONFIG
- * ───────────────────────────────────────────────────────────── */
-
 const String kApiBase = "http://127.0.0.1:8000";
 
-// Your two keys, plus optional --dart-define=GEMINI_API_KEY at run time
 const String kGeminiKey1 = "AIzaSyBhIW-R6s-Y7EDTYYTbCsUhdf1-MPCWf_w";
 const String kGeminiKey2 = "AIzaSyATF10LtaM1ku8_8aDRit59OiBsbRNeWFQ";
 
-// We’ll test these models in this order
 const List<String> kCandidateModels = [
   "gemini-1.5-flash",
   "gemini-1.5-pro",
   "gemini-1.0-pro",
 ];
 
-/* ───────────────────────────────────────────────────────────── */
+
 
 void main() => runApp(const InomixApp());
 
@@ -47,10 +40,6 @@ class InomixApp extends StatelessWidget {
   }
 }
 
-/* ─────────────────────────────────────────────────────────────
- * ROOT SHELL
- * ───────────────────────────────────────────────────────────── */
-
 class RootShell extends StatefulWidget {
   const RootShell({super.key});
   @override
@@ -58,7 +47,7 @@ class RootShell extends StatefulWidget {
 }
 
 class _RootShellState extends State<RootShell> {
-  int _index = 0; // 0 Feed, 1 Overview AI, 2 Analysis AI
+  int _index = 0; 
   late final List<Widget> _pages;
 
   String _pickKey() {
@@ -111,17 +100,17 @@ class _RootShellState extends State<RootShell> {
               mainAxisAlignment: MainAxisAlignment.spaceEvenly, // center 3 icons
               children: [
                 _NavIcon(
-                  icon: Icons.auto_awesome, // Overview AI
+                  icon: Icons.auto_awesome, 
                   selected: _index == 1,
                   onTap: () => setState(() => _index = 1),
                 ),
                 _NavIcon(
-                  icon: Icons.inventory_2, // Feed
+                  icon: Icons.inventory_2, 
                   selected: _index == 0,
                   onTap: () => setState(() => _index = 0),
                 ),
                 _NavIcon(
-                  icon: Icons.bolt, // Analysis AI
+                  icon: Icons.bolt,
                   selected: _index == 2,
                   onTap: () => setState(() => _index = 2),
                 ),
@@ -158,10 +147,6 @@ class _NavIcon extends StatelessWidget {
     );
   }
 }
-
-/* ─────────────────────────────────────────────────────────────
- * FEED DATA + API
- * ───────────────────────────────────────────────────────────── */
 
 class Country {
   final String iso3;
@@ -219,10 +204,6 @@ class Api {
     return SeriesPayload(unit: unit, series: pts, latestYear: latestYear);
   }
 }
-
-/* ─────────────────────────────────────────────────────────────
- * FEED UI
- * ───────────────────────────────────────────────────────────── */
 
 class CountriesFeedPage extends StatefulWidget {
   const CountriesFeedPage({super.key});
@@ -527,14 +508,10 @@ class _MiniChart extends StatelessWidget {
   }
 }
 
-/* ─────────────────────────────────────────────────────────────
- * LIGHTWEIGHT GEMINI REST CLIENT (v1↔v1beta auto)
- * ───────────────────────────────────────────────────────────── */
-
 class GeminiRestClient {
   final String apiKey;
-  String? _baseUrl; // https://generativelanguage.googleapis.com/v1 or /v1beta
-  String? _model;   // chosen working model
+  String? _baseUrl; 
+  String? _model; 
 
   GeminiRestClient(this.apiKey);
 
@@ -573,7 +550,6 @@ class GeminiRestClient {
           headers: {"Content-Type": "application/json"},
           body: jsonEncode(body));
       if (r.statusCode == 200) return true;
-      // 404/permission -> not OK for this base/model
       return false;
     } catch (_) {
       return false;
@@ -627,10 +603,6 @@ class GeminiRestClient {
     return buf.isEmpty ? "(no response)" : buf.toString();
   }
 }
-
-/* ─────────────────────────────────────────────────────────────
- * GEMINI CHAT UI (uses REST client above)
- * ───────────────────────────────────────────────────────────── */
 
 class GeminiChatPage extends StatefulWidget {
   final String title;
@@ -839,10 +811,6 @@ class _GeminiChatPageState extends State<GeminiChatPage> {
     );
   }
 }
-
-/* ─────────────────────────────────────────────────────────────
- * Shared message structs
- * ───────────────────────────────────────────────────────────── */
 
 class _Attachment {
   final String filename;
