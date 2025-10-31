@@ -11,8 +11,8 @@ enum ChatRole { user, model }
 
 const String kApiBase = "http://127.0.0.1:8000";
 
-const String kGeminiKey1 = "AIzaSyBhIW-R6s-Y7EDTYYTbCsUhdf1-MPCWf_w";
-const String kGeminiKey2 = "AIzaSyATF10LtaM1ku8_8aDRit59OiBsbRNeWFQ";
+const String kGeminiKey1 = #Put API Key
+const String kGeminiKey2 = #Put API Key
 
 const List<String> kCandidateModels = [
   "gemini-1.5-flash",
